@@ -1,0 +1,41 @@
+question,agent_type,latency,accuracy,total_tokens,tool_calls
+How many tracks are in the database?,Non-A2A,10.689,0.0,264,3
+How many tracks are in the database?,A2A,23.102,1.0,172,3
+How many artists are there?,Non-A2A,10.561,1.0,137,3
+How many artists are there?,A2A,22.756,1.0,205,3
+How many customers are there?,Non-A2A,11.54,1.0,319,3
+How many customers are there?,A2A,23.2,1.0,167,3
+What is the total revenue from all invoices?,Non-A2A,10.806,0.5,125,2
+What is the total revenue from all invoices?,A2A,26.63,0.0,189,3
+Which artist has the most albums?,Non-A2A,44.902,1.0,710,5
+Which artist has the most albums?,A2A,37.006,1.0,290,4
+What is the most popular genre by number of tracks?,Non-A2A,27.569,1.0,564,3
+What is the most popular genre by number of tracks?,A2A,37.164,1.0,261,3
+Which customer has spent the most money?,Non-A2A,41.446,0.333,880,3
+Which customer has spent the most money?,A2A,41.274,0.667,266,3
+What are the top 3 selling artists by track sales?,Non-A2A,43.924,1.0,892,3
+What are the top 3 selling artists by track sales?,A2A,51.991,1.0,360,3
+How many rock tracks have been sold?,Non-A2A,36.378,0.0,721,3
+How many rock tracks have been sold?,A2A,38.589,0.333,248,3
+How many tracks are longer than 5 minutes (300000 milliseconds)?,Non-A2A,18.73,0.0,207,2
+How many tracks are longer than 5 minutes (300000 milliseconds)?,A2A,37.996,0.0,285,3
+List all albums by AC/DC,Non-A2A,23.53,1.0,338,3
+List all albums by AC/DC,A2A,34.075,1.0,232,3
+What are the top 3 countries by average invoice total?,Non-A2A,23.424,0.0,290,2
+What are the top 3 countries by average invoice total?,A2A,48.366,0.0,354,3
+Which employee has the most customers assigned to them?,Non-A2A,52.263,1.0,1138,3
+Which employee has the most customers assigned to them?,A2A,50.756,0.0,340,3
+What was the total sales revenue in 2013?,Non-A2A,31.565,0.333,364,3
+What was the total sales revenue in 2013?,A2A,36.68,0.333,186,4
+How many invoices were created in the first quarter of 2010 (January to March)?,Non-A2A,26.983,0.4,430,3
+How many invoices were created in the first quarter of 2010 (January to March)?,A2A,40.72,0.4,236,4
+What are the 5 longest tracks by duration?,Non-A2A,42.218,1.0,456,3
+What are the 5 longest tracks by duration?,A2A,51.41,1.0,291,6
+What tables exist in this database?,Non-A2A,9.302,1.0,87,1
+What tables exist in this database?,A2A,55.007,1.0,279,3
+What columns does the Track table have?,Non-A2A,17.714,1.0,351,1
+What columns does the Track table have?,A2A,47.446,1.0,317,4
+Generate a chart showing genre popularity,Non-A2A,44.653,0.333,813,3
+Generate a chart showing genre popularity,A2A,88.83,0.333,590,3
+What is the capital of France?,Non-A2A,8.459,0.286,69,0
+What is the capital of France?,A2A,51.158,0.286,178,3

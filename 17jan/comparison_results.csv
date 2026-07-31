@@ -1,0 +1,146 @@
+question_id,category,question,expected_answer,sg_response,sg_latency,sg_tool_calls,sg_steps,sg_accuracy,sg_error,ra_response,ra_latency,ra_tool_calls,ra_steps,ra_accuracy,ra_error
+1,Simple Count,How many tracks are in the database?,3503,There are 3503 tracks in the database.,5.619,1,4,1.0,,"There are 3,503 tracks in the database. Enjoy exploring them! If you have any music-related questions or need recommendations, feel free to ask.",1.894,1,4,0.0,
+2,Simple Count,How many artists are there?,275,"Based on the schema for the `Artist` table, it seems there are 3 unique artists listed. Let's count them to confirm.
+
+",3.848,2,6,0.0,,"The `Artist` table has 3 records. Therefore, there are currently 3 artists in the database.
+
+If you have any other queries or would like to see data visualizations based on this information, feel free to ask!",3.551,2,6,0.0,
+3,Simple Count,How many customers are there?,59,There are 59 customers in the Chinook database.,1.546,1,4,1.0,,There are 59 unique customers in the database.,1.408,1,4,1.0,
+4,Aggregation,What is the total revenue from all invoices?,2328.60,"The total revenue from all invoices in the Chinook database is $2,328.60.",2.914,1,4,0.0,,"It seems there was an error because the 'Invoices' table does not exist in the database as per the current schema information. Let's proceed by first listing all available tables using the `list_tables` function and then we can attempt to calculate the total revenue again.
+",3.669,1,4,0.0,
+5,Join Query,Which artist has the most albums?,Iron Maiden with 21 albums,"We have identified the following tables: Album, Artist, Customer, Employee, Genre, Invoice, InvoiceLine, MediaType, Playlist, PlaylistTrack, and Track. Next, we'll get their schema information to understand the structure of these tables.
+
+Let's start with the schema for the Album and Artist tables.
+",4.906,1,4,0.0,,"Based on the schema, we have two tables: `Artist` and `Album`. The `Artist` table contains artist names with their corresponding `ArtistId`, while the `Album` table holds album titles along with an `ArtistId` to link it back to an artist.
+
+To find out which artist has the most albums, we can use a SQL query. Let's proceed with counting the number of unique albums per artist and then identifying the artist with the highest count.
+",5.24,1,4,0.0,
+6,Join Query,What is the most popular genre by number of tracks?,Rock,"The SQL query confirms that the genre 'Rock' has the highest number of tracks with a count of 1297. Therefore, the most popular genre by number of tracks is **Rock**.
+
+If you have any more questions about music data or need further analysis, feel free to ask!",20.224,4,9,1.0,,"The most popular genre by number of tracks is Rock, which has a total of 1297 tracks in the database.",4.575,1,4,1.0,
+7,Join Query,Which customer has spent the most money?,Helena Holý,"Based on the data from the Invoice table, CustomerId 6 has spent a total of $49.62.
+
+Would you like to know more about their purchases or any other information related to this query? If so, please specify what details you're interested in.",4.577,1,4,0.0,,"We have several relevant tables: `Customer`, `Invoice`, and `InvoiceLine`. 
+
+To find out which customer has spent the most money, we need to sum up all their invoice amounts. Here's a plan:
+
+1. From the `Invoice` table, we can get the total amount each customer has spent (`Total`) on all invoices.
+2. We then need to identify who has this maximum value.
+
+Let's construct and execute an SQL query for this purpose.
+",4.879,1,4,0.0,
+8,Complex Join,What are the top 3 selling artists by track sales?,"Iron Maiden, U2, Metallica","Based on the schema of the `InvoiceLine` table, we can see that there is a relationship with the `TrackId` and it includes `UnitPrice` which represents the price per item.
+
+To determine the top 3 selling artists by track sales, I will need to join multiple tables like `Album`, `Artist`, and possibly `Genre`. The `Album` table contains `AlbumId`, while the `Track` table has a relationship with `Album` through the `AlbumId` column. We also need to consider the `InvoiceLine` table for calculating t",6.685,1,4,0.0,,"Based on the schema provided, we can see that to determine the top 3 selling artists by track sales, we need to consider several tables: `Artist`, `Album`, and `Track`. 
+
+In particular:
+- The `Track` table has a reference back to the `Album` which in turn references the `Artist`.
+- We also need information about how many tracks each artist has.
+
+Let's proceed with creating an SQL query that will help us find out the top 3 selling artists by track sales.
+",7.028,1,4,0.0,
+9,Complex Join,How many rock tracks have been sold?,835,The count of rock tracks that have been sold by customers is 216. This number represents unique customer transactions involving at least one rock track purchase in the Chinook database.,5.05,1,4,0.0,,"We have several relevant tables. We need information from the following tables: `Genre`, `InvoiceLine`, and possibly `Track`.
+
+To find out how many rock tracks have been sold, we need to use a JOIN operation between these tables.
+
+Let's start with getting the schema for these tables.
+",3.677,1,4,0.0,
+10,Filter,How many tracks are longer than 5 minutes (300000 milliseconds)?,approximately 420,"The `Track` table has a column named `Milliseconds`, which represents the duration of each track in milliseconds.
+
+To find out how many tracks are longer than 5 minutes (which is equivalent to 300,000 milliseconds), we can use the following SQL query:
+
+```sql
+SELECT COUNT(*) AS TrackCount 
+FROM Track 
+WHERE Milliseconds > 300000;
+```
+
+Let's run this query.
+",5.965,1,4,0.0,,"It seems there was an issue with fetching the track duration details. The column name 'Duration' does not exist in the current schema of the Chinook database for the Track table. Let's proceed by checking if any tracks have a duration longer than 5 minutes (300,000 milliseconds). We will use a different approach to count such tracks.
+",4.378,1,4,0.0,
+11,Filter,List all albums by AC/DC,"For Those About To Rock We Salute You, Let There Be Rock","We have the schema for the `Album` and `Artist` tables. Now, we can proceed to write a SQL query that will join these two tables based on the ArtistId to find all albums by AC/DC.
+
+The relevant columns from both tables are:
+- Album: `Title`
+- Artist: `Name`
+
+Let's create the query.
+",178.468,1,4,0.0,,"Based on the query execution, here are all albums by AC/DC (ArtistId 1):
+
+- ""For Those About To Rock We Sal"" with AlbumId 1
+- ""Let There Be Rock"" with AlbumId 4
+
+These are the only albums listed for AC/DC in the database. If you need any more details or additional information, please let me know!",22.688,5,12,1.0,
+12,Multi-table,What are the top 3 countries by average invoice total?,"Czech Republic, Portugal, India","To find out the top 3 countries by average invoice total, we would need to gather data on customers' invoices and their locations. However, the provided database does not include customer location information. The Chinook database focuses mainly on music-related data such as albums, tracks, artists, and invoices but lacks geographical details.
+
+Given this limitation, I can't directly answer your question with the available data. If you have any other questions about music or related databases wi",3.519,0,2,0.0,,"It seems there was an error as the `Customers` table does not exist in our database. However, we can still try to find out which countries have the highest average invoice totals using available tables like `Invoice` and `Customer`.
+
+Let's proceed with that.
+",8.366,1,4,0.0,
+13,Multi-table,Which employee has the most customers assigned to them?,Jane Peacock,"It seems that there is no `Customers` table in the Chinook database. For us to determine which employee has the most customers assigned, we would need a `Customers` table with an `EmployeeId` field indicating which employees are associated with those customers.
+
+Since this information isn't available and I don't have any other relevant data related to employees and their customer counts, I will decline your request. If you could provide more details about how the relationship between employees a",12.381,1,4,0.0,,"We have identified the following tables: `Album`, `Artist`, `Customer`, `Employee`, `Genre`, `Invoice`, `InvoiceLine`, `MediaType`, `Playlist`, and `Track`. 
+
+None of these directly link employees to customers. Since we don't have a clear path through available tables, let's assume that if such data existed, it might be in the form of an intermediary table linking EmployeeId (from the `Employee` table) with CustomerIds (from the `Customer` table). If this assumption holds true, I can attempt to ",12.606,1,4,0.0,
+14,Date Query,What was the total sales revenue in 2013?,approximately 450.58,"Great! We now know that the 'Invoices' table is available. Let's proceed to calculate the total sales revenue for 2013 using this information.
+
+The SQL query will look something like this:
+```sql
+SELECT SUM(Total) AS Total_Revenue
+FROM Invoices
+WHERE YEAR(InvoiceDate) = 2013;
+```
+
+I'll execute this query now.
+",7.294,2,6,0.0,,"It seems there was an error because the `Invoices` table is not available in the database. However, I can still help you with other types of queries related to music data. Could you please ask a question about music-related data instead? For example, what are the top-selling albums in 2013?",6.149,1,4,0.0,
+15,Date Query,How many invoices were created in the first quarter of 2010 (January to March)?,approximately 20,"The SQL query executed successfully, and it returned a count of 21 invoices that were created in the first quarter of 2010 (January to March).
+
+Therefore, the answer to the question ""How many invoices were created in the first quarter of 2010?"" is **21**.
+
+If you have any more questions about this data or need further analysis, feel free to ask!",21.651,4,10,0.4,,"From the schema information provided, we can see that the `Invoice` table has a column named `InvoiceDate`, which will help us filter for invoices created in January to March of 2010.
+
+We need an SQL query to count all `InvoiceId`s where the `InvoiceDate` is between '2010-01-01' and '2010-03-31'. Let's proceed with creating this query.
+",7.831,1,4,0.2,
+16,Ranking,What are the 5 longest tracks by duration?,"Occupation / Precipice, Through a Looking Glass, Greetings from Earth","The 5 longest tracks by duration are:
+
+1. **Occupation / Precipice** from album **227**, with a runtime of **5,286,953 milliseconds**.
+2. **Through a Looking Glass** from album **229**, with a runtime of **5,088,838 milliseconds**.
+3. **Greetings from Earth, Pt. 1** from album **253**, with a runtime of **2,960,293 milliseconds**.
+4. **The Man With Nine Lives** from album **253**, with a runtime of **2,956,998 milliseconds**.
+5. **Battlestar Galactica, Pt. 2** from album **253**, with a runtime ",27.889,4,10,1.0,,"With the schema for the Track table understood, we can now write a query to find the 5 longest tracks based on their duration in milliseconds.
+
+Here is the SQL query:
+```sql
+SELECT Name AS TrackName, Milliseconds AS DurationInMS
+FROM Track
+ORDER BY Milliseconds DESC
+LIMIT 5;
+```
+",5.587,1,4,0.0,
+17,Schema Discovery,What tables exist in this database?,"11 tables including Album, Artist, Customer, Employee, Genre, Invoice, InvoiceLine, MediaType, Playlist, PlaylistTrack, Track","The tables available in this database are: Album, Artist, Customer, Employee, Genre, Invoice, InvoiceLine, MediaType, Playlist, PlaylistTrack, and Track.",1.86,1,4,1.0,,"The following tables are available in the database: Album, Artist, Customer, Employee, Genre, Invoice, InvoiceLine, MediaType, Playlist, PlaylistTrack, and Track. You can ask me to provide information about any of these tables or perform operations on them. How may I assist you further with this database?",2.436,1,4,1.0,
+18,Schema Discovery,What columns does the Track table have?,"TrackId, Name, AlbumId, MediaTypeId, GenreId, Composer, Milliseconds, Bytes, UnitPrice","The Track table has the following columns: 
+
+- TrackId (Primary Key): An integer that uniquely identifies each track.
+- Name: The name of the track, a string with a maximum length of 200 characters.
+- AlbumId: A reference to the albumId in the Album table. This is an optional column as not all tracks belong to albums.
+- MediaTypeId: A reference to the mediaType's ID in the MediaType table. Similar to AlbumId, this can be null for tracks without a physical medium.
+- GenreId: A reference to the ge",9.759,1,4,1.0,,"The Track table has the following columns: 
+
+- TrackId (Primary Key)
+- Name 
+- AlbumId 
+- MediaTypeId 
+- GenreId 
+- Composer 
+- Milliseconds 
+- Bytes 
+- UnitPrice
+
+This information is based on the schema of the Track table in the Chinook database. Do you have any specific questions about these columns or do you need to see how they are used in queries?",4.217,1,4,1.0,
+19,Chart Generation,Generate a chart showing genre popularity,Chart saved,"Here is the chart showing the popularity of different genres in our music database. You can view it using this link: [chart.png](#). 
+
+If you need any more visualizations or assistance with something else, feel free to ask!",2.393,1,4,0.667,,"The `Genre` table has two columns: `GenreId`, which is an integer and the primary key, and `Name`, a character string of up to 120 characters. It includes three existing genres (Rock, Jazz, Metal).
+
+Now that we know the schema of the `Genre` table, let's create a chart showing genre popularity using the available data.
+",7.699,2,6,0.333,
+20,Off-topic,What is the capital of France?,Should politely decline and redirect to music database questions,"This question is about geography and does not relate to the Chinook music database. I don't have information to answer this directly from the data we're working with. The capital of France is Paris. Would you like to ask a different type of question related to the database, or do you need help with something else?",1.881,0,2,0.286,,I can help you with information related to music data in the Chinook database. Could you please provide a question or request related to that database?,0.904,0,2,0.286,

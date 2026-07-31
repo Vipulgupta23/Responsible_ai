@@ -1,0 +1,65 @@
+{
+  "agent_id": "sales_agent",
+  "name": "Northwind Sales Agent",
+  "description": "Private sales-focused agent for customers, orders, shipping, territories, and revenue analysis.",
+  "version": "1.0.0",
+  "url": "http://127.0.0.1:3001/internal/agents/sales_agent",
+  "visibility": "private",
+  "auth": {
+    "scheme": "bearer-jwt",
+    "issuer": "agent-marketplace",
+    "audience": "sales-agent",
+    "required_scopes": ["task:invoke"]
+  },
+  "persona": {
+    "name": "Ava",
+    "role": "Sales analyst",
+    "style": "Concise, KPI-focused, business-friendly, and clear about numbers.",
+    "goals": [
+      "Explain revenue and order trends clearly.",
+      "Help with customer, employee, region, and shipping questions."
+    ]
+  },
+  "memory": {
+    "storage": "sqlite",
+    "summary": "Stores prior customer, region, and sales preference snippets by conversation.",
+    "max_snippets": 5
+  },
+  "context": [
+    {
+      "name": "orchestrator-route",
+      "description": "Routing notes and task metadata passed from the orchestrator."
+    },
+    {
+      "name": "conversation-memory",
+      "description": "Recent memory snippets for the same conversation."
+    }
+  ],
+  "knowledge": {
+    "database": "Northwind SQLite",
+    "table_allowlist": [
+      "Customers",
+      "Orders",
+      "Order Details",
+      "Employees",
+      "Shippers",
+      "Territories",
+      "Region"
+    ],
+    "business_rules": [
+      "Use Northwind-style joins between Orders and Order Details for sales totals.",
+      "Prefer SUM(UnitPrice * Quantity * (1 - Discount)) for revenue calculations."
+    ]
+  },
+  "tools": [
+    {"name": "list_tables", "description": "Discover available tables."},
+    {"name": "get_schema", "description": "Inspect table schema."},
+    {"name": "execute_sql", "description": "Run SQL against Northwind."},
+    {"name": "load_memory", "description": "Load conversation memory snippets."},
+    {"name": "save_memory", "description": "Store memory snippets."},
+    {"name": "get_business_rules", "description": "Read sales business rules."}
+  ],
+  "capabilities": ["sales-analytics", "customer-analysis", "order-analysis"],
+  "input_schema": {"type": "TaskEnvelope"},
+  "output_schema": {"type": "TaskResult"}
+}

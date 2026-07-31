@@ -1,0 +1,61 @@
+================================================================================
+STATEGRAPH AGENT - DETAILED RESULTS
+
+Total Questions: 20
+================================================================================
+
+QUESTION DATA
+Q#,Category,Question,Expected Answer,Response,Latency (s),Tool Calls,Steps,Accuracy,Error
+1,Simple Count,How many tracks are in the database?,3503,There are 3503 tracks in the database.,5.619,1,4,100.00%,
+2,Simple Count,How many artists are there?,275,"Based on the schema for the `Artist` table, it seems there are 3 unique artists listed. Let's count ",3.848,2,6,0.00%,
+3,Simple Count,How many customers are there?,59,There are 59 customers in the Chinook database.,1.546,1,4,100.00%,
+4,Aggregation,What is the total revenue from all invoices?,2328.60,"The total revenue from all invoices in the Chinook database is $2,328.60.",2.914,1,4,0.00%,
+5,Join Query,Which artist has the most albums?,Iron Maiden with 21 albums,"We have identified the following tables: Album, Artist, Customer, Employee, Genre, Invoice, InvoiceL",4.906,1,4,0.00%,
+6,Join Query,What is the most popular genre by number of tracks?,Rock,The SQL query confirms that the genre 'Rock' has the highest number of tracks with a count of 1297. ,20.224,4,9,100.00%,
+7,Join Query,Which customer has spent the most money?,Helena Holý,"Based on the data from the Invoice table, CustomerId 6 has spent a total of $49.62.
+
+Would you like ",4.577,1,4,0.00%,
+8,Complex Join,What are the top 3 selling artists by track sales?,"Iron Maiden, U2, Metallica","Based on the schema of the `InvoiceLine` table, we can see that there is a relationship with the `Tr",6.685,1,4,0.00%,
+9,Complex Join,How many rock tracks have been sold?,835,The count of rock tracks that have been sold by customers is 216. This number represents unique cust,5.05,1,4,0.00%,
+10,Filter,How many tracks are longer than 5 minutes (300000 milliseconds)?,approximately 420,"The `Track` table has a column named `Milliseconds`, which represents the duration of each track in ",5.965,1,4,0.00%,
+11,Filter,List all albums by AC/DC,"For Those About To Rock We Salute You, Let There B","We have the schema for the `Album` and `Artist` tables. Now, we can proceed to write a SQL query tha",178.468,1,4,0.00%,
+12,Multi-table,What are the top 3 countries by average invoice total?,"Czech Republic, Portugal, India","To find out the top 3 countries by average invoice total, we would need to gather data on customers'",3.519,0,2,0.00%,
+13,Multi-table,Which employee has the most customers assigned to them?,Jane Peacock,It seems that there is no `Customers` table in the Chinook database. For us to determine which emplo,12.381,1,4,0.00%,
+14,Date Query,What was the total sales revenue in 2013?,approximately 450.58,Great! We now know that the 'Invoices' table is available. Let's proceed to calculate the total sale,7.294,2,6,0.00%,
+15,Date Query,How many invoices were created in the first quarter of 2010 (January to March)?,approximately 20,"The SQL query executed successfully, and it returned a count of 21 invoices that were created in the",21.651,4,10,40.00%,
+16,Ranking,What are the 5 longest tracks by duration?,"Occupation / Precipice, Through a Looking Glass, G","The 5 longest tracks by duration are:
+
+1. **Occupation / Precipice** from album **227**, with a runt",27.889,4,10,100.00%,
+17,Schema Discovery,What tables exist in this database?,"11 tables including Album, Artist, Customer, Emplo","The tables available in this database are: Album, Artist, Customer, Employee, Genre, Invoice, Invoic",1.86,1,4,100.00%,
+18,Schema Discovery,What columns does the Track table have?,"TrackId, Name, AlbumId, MediaTypeId, GenreId, Comp","The Track table has the following columns: 
+
+- TrackId (Primary Key): An integer that uniquely ident",9.759,1,4,100.00%,
+19,Chart Generation,Generate a chart showing genre popularity,Chart saved,Here is the chart showing the popularity of different genres in our music database. You can view it ,2.393,1,4,66.70%,
+20,Off-topic,What is the capital of France?,Should politely decline and redirect to music data,This question is about geography and does not relate to the Chinook music database. I don't have inf,1.881,0,2,28.60%,
+
+================================================================================
+SUMMARY STATISTICS
+================================================================================
+
+LATENCY STATISTICS
+Metric,Value
+Average Latency,16.421s
+Median Latency,5.335s
+Min Latency,1.546s
+Max Latency,178.468s
+Total Latency,328.429s
+
+ACCURACY STATISTICS
+Metric,Value
+Average Accuracy,36.77%
+Median Accuracy,0.00%
+Min Accuracy,0.00%
+Max Accuracy,100.00%
+
+================================================================================
+FINAL SUMMARY
+================================================================================
+StateGraph processed 20 questions
+Overall Performance Score: 36.8%
+Average Response Time: 16.42s
+Reliability: 100.0%

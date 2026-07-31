@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: orchestrator-api
+    env: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.orchestrator.main:app --host 0.0.0.0 --port $PORT
+  - type: web
+    name: marketplace-api
+    env: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.marketplace.main:app --host 0.0.0.0 --port $PORT

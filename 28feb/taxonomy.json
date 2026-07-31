@@ -1,0 +1,78 @@
+{
+    "Disease": [
+        "Non-Small Cell Lung Carcinoma",
+        "Lung Adenocarcinoma",
+        "Lung Squamous Cell Carcinoma",
+        "Large Cell Lung Carcinoma",
+        "Metastatic NSCLC",
+        "Early-Stage NSCLC",
+        "Advanced-Stage NSCLC"
+    ],
+    "Biomarker Type": [
+        "Biomarker Discovery",
+        "Predictive Biomarkers",
+        "Prognostic Biomarkers",
+        "Diagnostic Biomarkers",
+        "Molecular Profiling",
+        "Genomic Alterations",
+        "Tumor Mutational Burden (TMB)",
+        "Microsatellite Instability (MSI)",
+        "PD-L1 Expression",
+        "Circulating Tumor DNA (ctDNA)",
+        "Liquid Biopsy",
+        "Radiomic Biomarkers",
+        "Transcriptomic Signatures",
+        "Proteomics",
+        "Multi-omics Integration"
+    ],
+    "AI Method": [
+        "Artificial Intelligence",
+        "Machine Learning",
+        "Deep Learning",
+        "Neural Networks",
+        "Convolutional Neural Networks (CNN)",
+        "Transformer Models",
+        "Natural Language Processing (NLP)",
+        "Explainable AI (XAI)",
+        "Federated Learning",
+        "Reinforcement Learning",
+        "Supervised Learning",
+        "Unsupervised Learning",
+        "Feature Selection",
+        "Model Interpretability",
+        "Predictive Modeling"
+    ],
+    "Modality": [
+        "Radiomics",
+        "Pathomics",
+        "Histopathology Imaging",
+        "Whole Slide Imaging (WSI)",
+        "Computed Tomography (CT)",
+        "Positron Emission Tomography (PET)",
+        "Genomic Sequencing",
+        "RNA Sequencing",
+        "Electronic Health Records (EHR)",
+        "Clinical Trial Data"
+    ],
+    "Therapy": [
+        "Immunotherapy",
+        "Targeted Therapy",
+        "EGFR Mutation",
+        "ALK Rearrangement",
+        "KRAS Mutation",
+        "BRAF Mutation",
+        "Immune Checkpoint Inhibitors",
+        "Treatment Response Prediction",
+        "Drug Resistance"
+    ],
+    "Clinical Context": [
+        "Precision Oncology",
+        "Personalized Medicine",
+        "Clinical Decision Support Systems",
+        "Risk Stratification",
+        "Survival Analysis",
+        "Progression-Free Survival (PFS)",
+        "Overall Survival (OS)",
+        "Translational Research"
+    ]
+}

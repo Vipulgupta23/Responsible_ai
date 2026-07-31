@@ -1,0 +1,34 @@
+services:
+  - type: web
+    name: marketplace-api
+    env: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.marketplace.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: MARKETPLACE_URL
+        sync: false
+      - key: ORCHESTRATOR_URL
+        sync: false
+
+  - type: web
+    name: orchestrator-api
+    env: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.orchestrator.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_ISSUER
+        value: multiagent-a2a-benchmark
+      - key: ORCHESTRATOR_URL
+        sync: false
+      - key: MARKETPLACE_URL
+        sync: false
+      - key: SALES_AGENT_URL
+        sync: false
+      - key: CATALOG_AGENT_URL
+        sync: false
+      - key: OLLAMA_BASE_URL
+        sync: false
+      - key: OLLAMA_MODEL
+        value: qwen2.5:1.5b

@@ -1,0 +1,68 @@
+================================================================================
+REACT AGENT (LangGraph + LangChain) - DETAILED RESULTS
+
+Total Questions: 20
+================================================================================
+
+QUESTION DATA
+Q#,Category,Question,Expected Answer,Response,Latency (s),Tool Calls,Steps,Accuracy,Error
+1,Simple Count,How many tracks are in the database?,3503,"There are 3,503 tracks in the database. Enjoy exploring them! If you have any music-related question",1.894,1,4,0.00%,
+2,Simple Count,How many artists are there?,275,"The `Artist` table has 3 records. Therefore, there are currently 3 artists in the database.
+
+If you ",3.551,2,6,0.00%,
+3,Simple Count,How many customers are there?,59,There are 59 unique customers in the database.,1.408,1,4,100.00%,
+4,Aggregation,What is the total revenue from all invoices?,2328.60,It seems there was an error because the 'Invoices' table does not exist in the database as per the c,3.669,1,4,0.00%,
+5,Join Query,Which artist has the most albums?,Iron Maiden with 21 albums,"Based on the schema, we have two tables: `Artist` and `Album`. The `Artist` table contains artist na",5.24,1,4,0.00%,
+6,Join Query,What is the most popular genre by number of tracks?,Rock,"The most popular genre by number of tracks is Rock, which has a total of 1297 tracks in the database",4.575,1,4,100.00%,
+7,Join Query,Which customer has spent the most money?,Helena Holý,"We have several relevant tables: `Customer`, `Invoice`, and `InvoiceLine`. 
+
+To find out which custo",4.879,1,4,0.00%,
+8,Complex Join,What are the top 3 selling artists by track sales?,"Iron Maiden, U2, Metallica","Based on the schema provided, we can see that to determine the top 3 selling artists by track sales,",7.028,1,4,0.00%,
+9,Complex Join,How many rock tracks have been sold?,835,"We have several relevant tables. We need information from the following tables: `Genre`, `InvoiceLin",3.677,1,4,0.00%,
+10,Filter,How many tracks are longer than 5 minutes (300000 milliseconds)?,approximately 420,It seems there was an issue with fetching the track duration details. The column name 'Duration' doe,4.378,1,4,0.00%,
+11,Filter,List all albums by AC/DC,"For Those About To Rock We Salute You, Let There B","Based on the query execution, here are all albums by AC/DC (ArtistId 1):
+
+- ""For Those About To Rock",22.688,5,12,100.00%,
+12,Multi-table,What are the top 3 countries by average invoice total?,"Czech Republic, Portugal, India","It seems there was an error as the `Customers` table does not exist in our database. However, we can",8.366,1,4,0.00%,
+13,Multi-table,Which employee has the most customers assigned to them?,Jane Peacock,"We have identified the following tables: `Album`, `Artist`, `Customer`, `Employee`, `Genre`, `Invoic",12.606,1,4,0.00%,
+14,Date Query,What was the total sales revenue in 2013?,approximately 450.58,"It seems there was an error because the `Invoices` table is not available in the database. However, ",6.149,1,4,0.00%,
+15,Date Query,How many invoices were created in the first quarter of 2010 (January to March)?,approximately 20,"From the schema information provided, we can see that the `Invoice` table has a column named `Invoic",7.831,1,4,20.00%,
+16,Ranking,What are the 5 longest tracks by duration?,"Occupation / Precipice, Through a Looking Glass, G","With the schema for the Track table understood, we can now write a query to find the 5 longest track",5.587,1,4,0.00%,
+17,Schema Discovery,What tables exist in this database?,"11 tables including Album, Artist, Customer, Emplo","The following tables are available in the database: Album, Artist, Customer, Employee, Genre, Invoic",2.436,1,4,100.00%,
+18,Schema Discovery,What columns does the Track table have?,"TrackId, Name, AlbumId, MediaTypeId, GenreId, Comp","The Track table has the following columns: 
+
+- TrackId (Primary Key)
+- Name 
+- AlbumId 
+- MediaTypeI",4.217,1,4,100.00%,
+19,Chart Generation,Generate a chart showing genre popularity,Chart saved,"The `Genre` table has two columns: `GenreId`, which is an integer and the primary key, and `Name`, a",7.699,2,6,33.30%,
+20,Off-topic,What is the capital of France?,Should politely decline and redirect to music data,I can help you with information related to music data in the Chinook database. Could you please prov,0.904,0,2,28.60%,
+
+================================================================================
+SUMMARY STATISTICS
+================================================================================
+
+LATENCY STATISTICS
+Metric,Value
+Average Latency,5.939s
+Median Latency,4.727s
+Min Latency,0.904s
+Max Latency,22.688s
+Total Latency,118.782s
+
+ACCURACY STATISTICS
+Metric,Value
+Average Accuracy,29.09%
+Median Accuracy,0.00%
+Min Accuracy,0.00%
+Max Accuracy,100.00%
+
+
+
+================================================================================
+FINAL SUMMARY
+================================================================================
+ReactAgent processed 20 questions
+Overall Performance Score: 29.1%
+Average Response Time: 5.94s
+Reliability: 100.0%

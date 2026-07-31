@@ -1,0 +1,18 @@
+[
+  {
+    "agent_id": "sales_agent",
+    "name": "Northwind Sales Agent",
+    "description": "Redacted marketplace metadata for the private sales analytics agent.",
+    "visibility": "public",
+    "public_entrypoint": "Use the orchestrator API.",
+    "capabilities": ["sales-analytics", "customer-analysis", "order-analysis"]
+  },
+  {
+    "agent_id": "catalog_agent",
+    "name": "Northwind Catalog Agent",
+    "description": "Redacted marketplace metadata for the private catalog analytics agent.",
+    "visibility": "public",
+    "public_entrypoint": "Use the orchestrator API.",
+    "capabilities": ["catalog-analysis", "product-lookup", "supplier-analysis"]
+  }
+]

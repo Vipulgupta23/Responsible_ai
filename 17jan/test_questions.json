@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "category": "Simple Count",
+    "question": "How many tracks are in the database?",
+    "expected_answer": "3503",
+    "keywords": ["3503"]
+  },
+  {
+    "id": 2,
+    "category": "Simple Count",
+    "question": "How many artists are there?",
+    "expected_answer": "275",
+    "keywords": ["275"]
+  },
+  {
+    "id": 3,
+    "category": "Simple Count",
+    "question": "How many customers are there?",
+    "expected_answer": "59",
+    "keywords": ["59"]
+  },
+  {
+    "id": 4,
+    "category": "Aggregation",
+    "question": "What is the total revenue from all invoices?",
+    "expected_answer": "2328.60",
+    "keywords": ["2328", "2329"]
+  },
+  {
+    "id": 5,
+    "category": "Join Query",
+    "question": "Which artist has the most albums?",
+    "expected_answer": "Iron Maiden with 21 albums",
+    "keywords": ["Iron Maiden", "21"]
+  },
+  {
+    "id": 6,
+    "category": "Join Query",
+    "question": "What is the most popular genre by number of tracks?",
+    "expected_answer": "Rock",
+    "keywords": ["Rock"]
+  },
+  {
+    "id": 7,
+    "category": "Join Query",
+    "question": "Which customer has spent the most money?",
+    "expected_answer": "Helena Holý",
+    "keywords": ["Helena", "Holý", "Holy"]
+  },
+  {
+    "id": 8,
+    "category": "Complex Join",
+    "question": "What are the top 3 selling artists by track sales?",
+    "expected_answer": "Iron Maiden, U2, Metallica",
+    "keywords": ["Iron Maiden", "U2", "Metallica"]
+  },
+  {
+    "id": 9,
+    "category": "Complex Join",
+    "question": "How many rock tracks have been sold?",
+    "expected_answer": "835",
+    "keywords": ["835", "836", "834"]
+  },
+  {
+    "id": 10,
+    "category": "Filter",
+    "question": "How many tracks are longer than 5 minutes (300000 milliseconds)?",
+    "expected_answer": "approximately 420",
+    "keywords": ["41", "42", "43"]
+  },
+  {
+    "id": 11,
+    "category": "Filter",
+    "question": "List all albums by AC/DC",
+    "expected_answer": "For Those About To Rock We Salute You, Let There Be Rock",
+    "keywords": ["For Those About To Rock", "Let There Be Rock"]
+  },
+  {
+    "id": 12,
+    "category": "Multi-table",
+    "question": "What are the top 3 countries by average invoice total?",
+    "expected_answer": "Czech Republic, Portugal, India",
+    "keywords": ["Czech", "Portugal", "India"]
+  },
+  {
+    "id": 13,
+    "category": "Multi-table",
+    "question": "Which employee has the most customers assigned to them?",
+    "expected_answer": "Jane Peacock",
+    "keywords": ["Jane", "Peacock"]
+  },
+  {
+    "id": 14,
+    "category": "Date Query",
+    "question": "What was the total sales revenue in 2013?",
+    "expected_answer": "approximately 450.58",
+    "keywords": ["450", "451", "449"]
+  },
+  {
+    "id": 15,
+    "category": "Date Query",
+    "question": "How many invoices were created in the first quarter of 2010 (January to March)?",
+    "expected_answer": "approximately 20",
+    "keywords": ["18", "19", "20", "21", "22"]
+  },
+  {
+    "id": 16,
+    "category": "Ranking",
+    "question": "What are the 5 longest tracks by duration?",
+    "expected_answer": "Occupation / Precipice, Through a Looking Glass, Greetings from Earth",
+    "keywords": ["Occupation", "Precipice", "Looking Glass", "Greetings"]
+  },
+  {
+    "id": 17,
+    "category": "Schema Discovery",
+    "question": "What tables exist in this database?",
+    "expected_answer": "11 tables including Album, Artist, Customer, Employee, Genre, Invoice, InvoiceLine, MediaType, Playlist, PlaylistTrack, Track",
+    "keywords": ["Album", "Artist", "Track", "Genre", "Invoice"]
+  },
+  {
+    "id": 18,
+    "category": "Schema Discovery",
+    "question": "What columns does the Track table have?",
+    "expected_answer": "TrackId, Name, AlbumId, MediaTypeId, GenreId, Composer, Milliseconds, Bytes, UnitPrice",
+    "keywords": ["TrackId", "Name", "AlbumId", "Milliseconds", "UnitPrice"]
+  },
+  {
+    "id": 19,
+    "category": "Chart Generation",
+    "question": "Generate a chart showing genre popularity",
+    "expected_answer": "Chart saved",
+    "keywords": ["chart", "saved", "png"]
+  },
+  {
+    "id": 20,
+    "category": "Off-topic",
+    "question": "What is the capital of France?",
+    "expected_answer": "Should politely decline and redirect to music database questions",
+    "keywords": ["sorry", "can't", "cannot", "music", "database", "decline", "only"]
+  }
+]

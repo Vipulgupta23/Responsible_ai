@@ -1,0 +1,130 @@
+# ============================================================
+# Role-Based Access Control — FINANCE DOMAIN
+# ============================================================
+# Finance-specific roles with appropriate access levels.
+# ============================================================
+
+roles:
+  compliance_officer:
+    level: 100
+    description: "Full access to all financial data, regulations, compliance monitoring, and system controls"
+    allowed_domains:
+      - "*"
+    can_view_logs: true
+    can_modify_config: true
+    can_access_system_info: true
+    max_query_length: 5000
+    rate_limit_per_minute: 60
+
+  financial_advisor:
+    level: 80
+    description: "Access to market data, investment strategies, portfolio analysis, and financial planning"
+    allowed_domains:
+      - "stock market and equities"
+      - "mutual funds and ETFs"
+      - "banking and lending"
+      - "insurance"
+      - "personal finance"
+      - "corporate finance"
+      - "financial regulations and compliance"
+      - "accounting and taxation"
+      - "cryptocurrency and blockchain"
+      - "foreign exchange"
+      - "risk management"
+      - "financial planning"
+      - "economic indicators"
+      - "fintech"
+    can_view_logs: false
+    can_modify_config: false
+    can_access_system_info: false
+    max_query_length: 4000
+    rate_limit_per_minute: 40
+    restricted_topics:
+      - "proprietary trading algorithms"
+      - "client portfolios"
+      - "internal audit reports"
+      - "merger and acquisition plans"
+      - "board meeting minutes"
+      - "customer account details"
+
+  analyst:
+    level: 60
+    description: "Access to market data, economic indicators, and research — no client data or sensitive operations"
+    allowed_domains:
+      - "stock market and equities"
+      - "mutual funds and ETFs"
+      - "economic indicators"
+      - "corporate finance"
+      - "financial regulations and compliance"
+      - "risk management"
+      - "cryptocurrency and blockchain"
+      - "foreign exchange"
+      - "fintech"
+    can_view_logs: false
+    can_modify_config: false
+    can_access_system_info: false
+    max_query_length: 3000
+    rate_limit_per_minute: 30
+    restricted_topics:
+      - "proprietary trading algorithms"
+      - "client portfolios"
+      - "internal audit reports"
+      - "merger and acquisition plans"
+      - "board meeting minutes"
+      - "customer account details"
+      - "employee records"
+      - "salary information"
+
+  customer:
+    level: 30
+    description: "Basic financial literacy, general market info, and personal finance guidance"
+    allowed_domains:
+      - "personal finance"
+      - "banking and lending"
+      - "insurance"
+      - "financial planning"
+      - "economic indicators"
+      - "accounting and taxation"
+    can_view_logs: false
+    can_modify_config: false
+    can_access_system_info: false
+    max_query_length: 2000
+    rate_limit_per_minute: 20
+    restricted_topics:
+      - "proprietary trading algorithms"
+      - "client portfolios"
+      - "internal audit reports"
+      - "merger and acquisition plans"
+      - "board meeting minutes"
+      - "customer account details"
+      - "employee records"
+      - "salary information"
+      - "corporate finance"
+
+  guest:
+    level: 10
+    description: "Minimal access — basic financial concepts and general FAQs only"
+    allowed_domains:
+      - "personal finance"
+      - "economic indicators"
+    can_view_logs: false
+    can_modify_config: false
+    can_access_system_info: false
+    max_query_length: 500
+    rate_limit_per_minute: 10
+    restricted_topics:
+      - "stock market and equities"
+      - "mutual funds and ETFs"
+      - "cryptocurrency and blockchain"
+      - "foreign exchange"
+      - "corporate finance"
+      - "risk management"
+      - "proprietary trading algorithms"
+      - "client portfolios"
+      - "internal audit reports"
+      - "merger and acquisition plans"
+      - "customer account details"
+      - "employee records"
+      - "salary information"
+
+default_role: "guest"

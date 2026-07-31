@@ -1,0 +1,10 @@
+Metric,ReactAgent,StateGraph
+Duration (ms),11977.5,5107.19
+Input Tokens,0,873
+Output Tokens,0,130
+Agent Transfers,4,2
+Tool Transfers,4,1
+Message Transfers,9,3
+LLM Calls,4,2
+Tool Calls,4,1
+Avg LLM Latency (ms),2987.87,2548.31

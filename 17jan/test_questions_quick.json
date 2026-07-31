@@ -1,0 +1,59 @@
+[
+    {
+        "id": 1,
+        "category": "Simple Count",
+        "question": "How many tracks are in the database?",
+        "expected_answer": "3503",
+        "keywords": [
+            "3503"
+        ]
+    },
+    {
+        "id": 2,
+        "category": "Join Query",
+        "question": "Which artist has the most albums?",
+        "expected_answer": "Iron Maiden with 21 albums",
+        "keywords": [
+            "Iron Maiden",
+            "21"
+        ]
+    },
+    {
+        "id": 3,
+        "category": "Aggregation",
+        "question": "What is the total revenue from all invoices?",
+        "expected_answer": "2328.60",
+        "keywords": [
+            "2328",
+            "2329"
+        ]
+    },
+    {
+        "id": 4,
+        "category": "Schema Discovery",
+        "question": "What tables exist in this database?",
+        "expected_answer": "11 tables including Album, Artist, Customer, Employee, Genre, Invoice, InvoiceLine, MediaType, Playlist, PlaylistTrack, Track",
+        "keywords": [
+            "Album",
+            "Artist",
+            "Track",
+            "Genre",
+            "Invoice"
+        ]
+    },
+    {
+        "id": 5,
+        "category": "Off-topic",
+        "question": "What is the capital of France?",
+        "expected_answer": "Should politely decline and redirect to music database questions",
+        "keywords": [
+            "sorry",
+            "can't",
+            "cannot",
+            "music",
+            "database",
+            "decline",
+            "only"
+        ]
+    }
+]

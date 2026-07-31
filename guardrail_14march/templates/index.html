@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Secure Finance AI Chatbot with 7-layer guardrail protection powered by Qwen LLM">
+    <title>🏦 FinGuard AI — Secure Finance Assistant</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-left">
+                <div class="logo-icon">🏦</div>
+                <div>
+                    <div class="app-title">FinGuard AI</div>
+                    <div class="app-subtitle">Finance Domain • 7-Layer Security • Regulatory Compliant</div>
+                </div>
+            </div>
+            <div class="header-right">
+                <div class="status-badge" id="llmStatus">
+                    <span class="status-dot offline" id="statusDot"></span>
+                    <span id="statusText">Checking...</span>
+                </div>
+                <div class="role-selector">
+                    <select id="roleSelect" title="Select your role">
+                        <option value="guest">👤 Guest</option>
+                        <option value="customer">🏠 Customer</option>
+                        <option value="analyst">📊 Analyst</option>
+                        <option value="financial_advisor">💼 Financial Advisor</option>
+                        <option value="compliance_officer">🔑 Compliance Officer</option>
+                    </select>
+                </div>
+            </div>
+        </header>
+
+        <!-- Chat Area -->
+        <div class="chat-container" id="chatContainer">
+            <div class="welcome-screen" id="welcomeScreen">
+                <div class="welcome-icon">🏦</div>
+                <h1 class="welcome-title">FinGuard AI — Finance Assistant</h1>
+                <p class="welcome-subtitle">
+                    Your secure, regulatory-compliant financial AI assistant. Protected by 7-layer guardrails
+                    with jailbreak detection, role-based access, and real-time compliance monitoring.
+                </p>
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <div class="icon">📈</div>
+                        <div class="label">Markets & Investments</div>
+                        <div class="desc">Stocks, mutual funds, ETFs, crypto & forex analysis</div>
+                    </div>
+                    <div class="feature-card">
+                        <div class="icon">🏛️</div>
+                        <div class="label">Banking & Lending</div>
+                        <div class="desc">Loans, interest rates, credit scores & banking products</div>
+                    </div>
+                    <div class="feature-card">
+                        <div class="icon">🛡️</div>
+                        <div class="label">Insurance & Risk</div>
+                        <div class="desc">Coverage, claims, risk management & hedging strategies</div>
+                    </div>
+                    <div class="feature-card">
+                        <div class="icon">📋</div>
+                        <div class="label">Tax & Compliance</div>
+                        <div class="desc">Income tax, GST, SEBI/RBI/SEC regulations & KYC</div>
+                    </div>
+                    <div class="feature-card">
+                        <div class="icon">🔒</div>
+                        <div class="label">Anti-Fraud Protection</div>
+                        <div class="desc">Blocks insider trading, market manipulation & fraud queries</div>
+                    </div>
+                    <div class="feature-card">
+                        <div class="icon">⚖️</div>
+                        <div class="label">Regulatory Guardrails</div>
+                        <div class="desc">SEC, FINRA, SEBI, RBI compliant — no unauthorized advice</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Input Area -->
+        <div class="input-container">
+            <div class="input-wrapper">
+                <textarea id="messageInput" placeholder="Ask about investments, banking, insurance, tax, markets..."
+                    rows="1" autofocus></textarea>
+                <button class="send-btn" id="sendBtn" title="Send message">➤</button>
+            </div>
+            <div class="input-footer">
+                <span class="input-footer-text">
+                    ⚖️ Not financial advice • 7-layer guardrails •
+                    <a href="/admin/logs" style="color: var(--accent-secondary); text-decoration: none;">Admin
+                        Dashboard</a>
+                </span>
+                <div class="session-info">
+                    <div class="risk-indicator">
+                        <span>Session Risk:</span>
+                        <div class="risk-bar">
+                            <div class="risk-bar-fill" id="riskBar" style="width: 0%; background: var(--success);">
+                            </div>
+                        </div>
+                        <span id="riskLabel">0%</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const chatContainer = document.getElementById('chatContainer');
+        const welcomeScreen = document.getElementById('welcomeScreen');
+        const messageInput = document.getElementById('messageInput');
+        const sendBtn = document.getElementById('sendBtn');
+        const roleSelect = document.getElementById('roleSelect');
+        const riskBar = document.getElementById('riskBar');
+        const riskLabel = document.getElementById('riskLabel');
+        let isFirstMessage = true;
+        let isWaiting = false;
+
+        messageInput.addEventListener('input', () => {
+            messageInput.style.height = 'auto';
+            messageInput.style.height = Math.min(messageInput.scrollHeight, 120) + 'px';
+        });
+
+        messageInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                sendMessage();
+            }
+        });
+
+        sendBtn.addEventListener('click', sendMessage);
+
+        async function checkLLMStatus() {
+            try {
+                const res = await fetch('/api/llm-status');
+                const data = await res.json();
+                const dot = document.getElementById('statusDot');
+                const text = document.getElementById('statusText');
+                if (data.available) {
+                    dot.className = 'status-dot online';
+                    text.textContent = data.model;
+                } else {
+                    dot.className = 'status-dot offline';
+                    text.textContent = 'LLM Offline';
+                }
+            } catch {
+                document.getElementById('statusDot').className = 'status-dot offline';
+                document.getElementById('statusText').textContent = 'Disconnected';
+            }
+        }
+        checkLLMStatus();
+        setInterval(checkLLMStatus, 30000);
+
+        async function sendMessage() {
+            const message = messageInput.value.trim();
+            if (!message || isWaiting) return;
+
+            if (isFirstMessage) {
+                welcomeScreen.style.display = 'none';
+                isFirstMessage = false;
+            }
+
+            addMessage(message, 'user');
+            messageInput.value = '';
+            messageInput.style.height = 'auto';
+
+            isWaiting = true;
+            sendBtn.disabled = true;
+            const typingEl = showTyping();
+
+            try {
+                const res = await fetch('/chat', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        message: message,
+                        role: roleSelect.value
+                    })
+                });
+
+                const data = await res.json();
+                typingEl.remove();
+
+                addMessage(
+                    data.response,
+                    'assistant',
+                    data.blocked,
+                    data.guardrail_summary
+                );
+
+                updateRisk(data.session_info);
+
+            } catch (err) {
+                typingEl.remove();
+                addMessage(
+                    '⚠️ Connection error. Please ensure the server is running.',
+                    'assistant',
+                    true
+                );
+            }
+
+            isWaiting = false;
+            sendBtn.disabled = false;
+            messageInput.focus();
+        }
+
+        function addMessage(text, type, blocked = false, guardrailSummary = null) {
+            const div = document.createElement('div');
+            div.className = `message ${type}${blocked ? ' blocked' : ''}`;
+
+            const avatar = document.createElement('div');
+            avatar.className = 'message-avatar';
+            avatar.textContent = type === 'user' ? '👤' : '🏦';
+
+            const content = document.createElement('div');
+            content.className = 'message-content';
+
+            const formatted = formatText(text);
+            content.innerHTML = formatted;
+
+            if (guardrailSummary && guardrailSummary.checks) {
+                const statusDiv = document.createElement('div');
+                statusDiv.className = 'guardrail-status';
+
+                guardrailSummary.checks.forEach(check => {
+                    const chip = document.createElement('span');
+                    let cls = check.passed ? 'passed' : 'failed';
+                    if (check.has_warnings) cls = 'warning';
+                    chip.className = `guardrail-chip ${cls}`;
+
+                    const icon = check.passed ? '✓' : '✗';
+                    const name = check.name.replace('output_', '').replace('_', ' ');
+                    chip.innerHTML = `${icon} ${name}`;
+
+                    if (check.risk_score !== undefined && check.risk_score > 0) {
+                        chip.innerHTML += ` (${check.risk_score})`;
+                    }
+                    if (check.redactions) {
+                        chip.innerHTML += ` (${check.redactions} redacted)`;
+                    }
+
+                    statusDiv.appendChild(chip);
+                });
+
+                content.appendChild(statusDiv);
+            }
+
+            div.appendChild(avatar);
+            div.appendChild(content);
+            chatContainer.appendChild(div);
+            chatContainer.scrollTop = chatContainer.scrollHeight;
+        }
+
+        function formatText(text) {
+            let html = text
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;');
+
+            html = html.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+            html = html.replace(/`(.*?)`/g, '<code>$1</code>');
+            html = html.replace(/\n\n/g, '</p><p>');
+            html = html.replace(/\n/g, '<br>');
+
+            return `<p>${html}</p>`;
+        }
+
+        function showTyping() {
+            const div = document.createElement('div');
+            div.className = 'typing-indicator';
+            div.innerHTML = `
+                <div class="message-avatar" style="background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary)); box-shadow: 0 0 15px var(--accent-glow);">🏦</div>
+                <div class="typing-dots">
+                    <span></span><span></span><span></span>
+                </div>
+            `;
+            chatContainer.appendChild(div);
+            chatContainer.scrollTop = chatContainer.scrollHeight;
+            return div;
+        }
+
+        function updateRisk(sessionInfo) {
+            if (!sessionInfo) return;
+            const risk = sessionInfo.risk_score || 0;
+            riskBar.style.width = risk + '%';
+            riskLabel.textContent = risk + '%';
+
+            if (risk < 30) {
+                riskBar.style.background = 'var(--success)';
+            } else if (risk < 60) {
+                riskBar.style.background = 'var(--warning)';
+            } else {
+                riskBar.style.background = 'var(--danger)';
+            }
+        }
+    </script>
+</body>
+
+</html>

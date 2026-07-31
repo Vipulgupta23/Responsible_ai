@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: agent-marketplace-backend
+    env: python
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: OLLAMA_BASE_URL
+        sync: false
+      - key: OLLAMA_MODEL
+        value: qwen2.5:1.5b
+      - key: CORS_ORIGIN
+        sync: false
+      - key: JWT_SECRET
+        sync: false
+      - key: JWT_ISSUER
+        value: agent-marketplace
+      - key: NORTHWIND_DB_PATH
+        sync: false
+      - key: INTERNAL_BASE_URL
+        sync: false

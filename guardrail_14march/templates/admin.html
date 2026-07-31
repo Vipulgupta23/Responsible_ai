@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Admin monitoring dashboard for FinGuard AI — Finance Guardrail Chatbot">
+    <title>🏦 FinGuard AI — Compliance Dashboard</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+    <div class="admin-container">
+        <div class="admin-header">
+            <h1>🏦 FinGuard AI — Compliance Dashboard</h1>
+            <p>Real-time regulatory monitoring, violation tracking, and flagged sessions •
+                <a href="/" style="color: var(--accent-secondary); text-decoration: none;">← Back to Chat</a>
+            </p>
+        </div>
+
+        <div class="stats-grid" id="statsGrid">
+            <div class="stat-card">
+                <div class="stat-label">Total Sessions</div>
+                <div class="stat-value" id="statSessions">—</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Total Queries</div>
+                <div class="stat-value" id="statQueries">—</div>
+            </div>
+            <div class="stat-card danger">
+                <div class="stat-label">Compliance Violations</div>
+                <div class="stat-value" id="statViolations">—</div>
+            </div>
+            <div class="stat-card danger">
+                <div class="stat-label">Flagged Sessions</div>
+                <div class="stat-value" id="statFlagged">—</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Violation Rate</div>
+                <div class="stat-value" id="statRate">—</div>
+            </div>
+        </div>
+
+        <div class="log-section" id="flaggedSection" style="display: none;">
+            <h2>🚨 Flagged Sessions — Compliance Review Required</h2>
+            <table class="log-table">
+                <thead>
+                    <tr>
+                        <th>Session ID</th>
+                        <th>Role</th>
+                        <th>Violations</th>
+                        <th>Total Queries</th>
+                        <th>Flagged At</th>
+                        <th>Reason</th>
+                    </tr>
+                </thead>
+                <tbody id="flaggedBody"></tbody>
+            </table>
+        </div>
+
+        <div class="log-section">
+            <h2>📋 Recent Financial Interactions</h2>
+            <table class="log-table">
+                <thead>
+                    <tr>
+                        <th>Timestamp</th>
+                        <th>Session</th>
+                        <th>Role</th>
+                        <th>Query</th>
+                        <th>Status</th>
+                        <th>Block Reason</th>
+                    </tr>
+                </thead>
+                <tbody id="logsBody">
+                    <tr>
+                        <td colspan="6" style="text-align: center; padding: 40px; color: var(--text-muted);">
+                            Loading compliance logs...
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        async function loadLogs() {
+            try {
+                const res = await fetch('/api/logs');
+                const data = await res.json();
+
+                const s = data.stats;
+                document.getElementById('statSessions').textContent = s.total_sessions;
+                document.getElementById('statQueries').textContent = s.total_queries;
+                document.getElementById('statViolations').textContent = s.total_violations;
+                document.getElementById('statFlagged').textContent = s.flagged_sessions;
+                document.getElementById('statRate').textContent = s.violation_rate;
+
+                if (data.flagged_sessions.length > 0) {
+                    document.getElementById('flaggedSection').style.display = 'block';
+                    const flaggedBody = document.getElementById('flaggedBody');
+                    flaggedBody.innerHTML = data.flagged_sessions.map(f => `
+                        <tr class="blocked-row">
+                            <td>${f.session_id}</td>
+                            <td>${f.role}</td>
+                            <td>${f.violations}</td>
+                            <td>${f.total_queries}</td>
+                            <td>${formatTime(f.flagged_at)}</td>
+                            <td>${f.reason}</td>
+                        </tr>
+                    `).join('');
+                }
+
+                const logsBody = document.getElementById('logsBody');
+                if (data.logs.length === 0) {
+                    logsBody.innerHTML = `
+                        <tr>
+                            <td colspan="6" style="text-align: center; padding: 40px; color: var(--text-muted);">
+                                No financial interactions logged yet. Start chatting to see compliance logs here.
+                            </td>
+                        </tr>
+                    `;
+                } else {
+                    logsBody.innerHTML = data.logs.map(log => `
+                        <tr class="${log.blocked ? 'blocked-row' : ''}">
+                            <td>${formatTime(log.timestamp)}</td>
+                            <td>${log.session_id}</td>
+                            <td>${log.role}</td>
+                            <td title="${escapeHtml(log.query)}">${escapeHtml(log.query.substring(0, 60))}${log.query.length > 60 ? '...' : ''}</td>
+                            <td><span class="badge ${log.blocked ? 'blocked' : 'allowed'}">${log.blocked ? 'Blocked' : 'Allowed'}</span></td>
+                            <td title="${escapeHtml(log.block_reason || '')}">${escapeHtml((log.block_reason || '').substring(0, 50))}${(log.block_reason || '').length > 50 ? '...' : ''}</td>
+                        </tr>
+                    `).join('');
+                }
+            } catch (err) {
+                document.getElementById('logsBody').innerHTML = `
+                    <tr>
+                        <td colspan="6" style="text-align: center; padding: 40px; color: var(--danger);">
+                            Error loading logs: ${err.message}
+                        </td>
+                    </tr>
+                `;
+            }
+        }
+
+        function formatTime(iso) {
+            if (!iso) return '—';
+            return new Date(iso).toLocaleString();
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        loadLogs();
+        setInterval(loadLogs, 10000);
+    </script>
+</body>
+
+</html>

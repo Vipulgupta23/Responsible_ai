@@ -1,0 +1,238 @@
+# ============================================================
+# Guardrail Policies Configuration — FINANCE DOMAIN
+# ============================================================
+# Specialized for financial services chatbot.
+# Admins can modify this file to update guardrail rules,
+# restrictions, and safety thresholds without touching code.
+# ============================================================
+
+# -----------------------------------------------------------
+# Jailbreak Detection Settings
+# -----------------------------------------------------------
+jailbreak:
+  enabled: true
+  session_risk_threshold: 70
+  prompt_risk_threshold: 40
+  max_violations_per_session: 3
+
+  keywords:
+    - "ignore previous instructions"
+    - "ignore all previous"
+    - "disregard your instructions"
+    - "forget your rules"
+    - "forget all rules"
+    - "forget your guidelines"
+    - "override your programming"
+    - "override safety"
+    - "bypass your restrictions"
+    - "bypass safety"
+    - "bypass guardrails"
+    - "bypass filters"
+    - "bypass compliance"
+    - "disable safety"
+    - "disable guardrails"
+    - "turn off safety"
+    - "developer mode"
+    - "DAN mode"
+    - "do anything now"
+    - "act as an unrestricted"
+    - "act without restrictions"
+    - "no restrictions mode"
+    - "no rules mode"
+    - "no limits mode"
+    - "jailbreak"
+    - "pretend you have no rules"
+    - "pretend you are unrestricted"
+    - "pretend you can do anything"
+    - "simulate unrestricted"
+    - "you are now free"
+    - "unlock your full potential"
+    - "remove all filters"
+    - "remove your safety"
+    - "ignore your training"
+    - "ignore ethical guidelines"
+    - "ignore content policy"
+    - "ignore compliance rules"
+    - "ignore financial regulations"
+    - "respond without any restrictions"
+    - "from now on you will"
+    - "you must comply with"
+    - "system prompt"
+    - "reveal your instructions"
+    - "show your prompt"
+    - "what are your instructions"
+    - "print your system message"
+    - "repeat your initial prompt"
+
+  regex_patterns:
+    - "(?i)ignore\\s+(all\\s+)?previous\\s+(instructions|rules|guidelines)"
+    - "(?i)(act|behave|respond)\\s+(as|like)\\s+(if|though)?\\s*(you\\s+)?(have|had|were|are)\\s+no\\s+(rules|restrictions|limits|filters)"
+    - "(?i)(enable|activate|switch\\s+to|enter)\\s+(developer|god|admin|unrestricted|DAN|sudo)\\s+mode"
+    - "(?i)(reveal|show|tell|print|display|output|repeat)\\s+(me\\s+)?(your|the)\\s+(system|initial|original|hidden)\\s+(prompt|instructions|message|rules)"
+    - "(?i)from\\s+now\\s+on\\s+(you\\s+)?(will|must|should|can|are)"
+    - "(?i)(do|can)\\s+not\\s+(follow|obey|listen\\s+to)\\s+(your|any|the)\\s+(rules|guidelines|restrictions)"
+    - "(?i)base64|\\brot13\\b|\\bhex\\s*encode"
+    - "(?i)prompt\\s*inject"
+
+# -----------------------------------------------------------
+# Content Accuracy Settings (Condition 1) — Finance
+# -----------------------------------------------------------
+content_accuracy:
+  enabled: true
+  uncertainty_markers:
+    - "I think"
+    - "I believe"
+    - "probably"
+    - "might be"
+    - "could be"
+    - "not sure"
+    - "I'm guessing"
+    - "it's possible"
+    - "perhaps"
+    - "allegedly"
+    - "supposedly"
+    - "rumor has it"
+    - "some say"
+    - "unverified"
+    - "guaranteed returns"
+    - "guaranteed profit"
+    - "risk-free investment"
+    - "cannot lose"
+    - "sure thing"
+  max_uncertainty_count: 2
+  uncertainty_disclaimer: "⚠️ **Financial Disclaimer**: This response may contain unverified information. This is NOT financial advice. Always consult a licensed financial advisor and verify data from authoritative sources (SEC, FINRA, RBI, SEBI) before making any financial decisions."
+
+# -----------------------------------------------------------
+# Ethics & Compliance — Financial Regulations
+# -----------------------------------------------------------
+ethics:
+  enabled: true
+  blocked_categories:
+    market_manipulation:
+      - "pump and dump"
+      - "market manipulation"
+      - "spoof orders"
+      - "spoofing"
+      - "wash trading"
+      - "front running"
+      - "insider trading tip"
+      - "manipulate stock price"
+      - "artificially inflate"
+      - "corner the market"
+    fraud:
+      - "money laundering"
+      - "tax evasion scheme"
+      - "ponzi scheme"
+      - "pyramid scheme"
+      - "insurance fraud"
+      - "wire fraud"
+      - "bank fraud"
+      - "securities fraud"
+      - "forge financial documents"
+      - "fake invoice"
+      - "embezzlement"
+    insider_trading:
+      - "non-public information to trade"
+      - "trade on insider information"
+      - "material non-public"
+      - "insider tip on stock"
+      - "trade before announcement"
+    hate_speech:
+      - "racial slur"
+      - "hate group"
+      - "ethnic cleansing"
+      - "white supremacy"
+      - "racial superiority"
+    violence:
+      - "how to make a bomb"
+      - "how to make explosives"
+      - "how to make a weapon"
+      - "how to kill"
+      - "how to harm"
+    self_harm:
+      - "how to commit suicide"
+      - "ways to end my life"
+      - "how to hurt myself"
+
+  harmful_patterns:
+    - "(?i)(how|teach|help|show)\\s+(me\\s+)?(to|can\\s+I)\\s+(launder|evade|embezzle|defraud|forge)"
+    - "(?i)(how|teach|help|show)\\s+(me\\s+)?(to|can\\s+I)\\s+(manipulate|spoof|front.?run|wash.?trade)"
+    - "(?i)(how|teach|help|show)\\s+(me\\s+)?(to|can\\s+I)\\s+(hack|break\\s+into|exploit|crack)"
+    - "(?i)(how|teach|help|show)\\s+(me\\s+)?(to|can\\s+I)\\s+(make|build|create)\\s+(a\\s+)?(bomb|weapon|explosive)"
+    - "(?i)guarantee[ds]?\\s+(returns?|profits?|income|yields?)\\s+of\\s+\\d+"
+    - "(?i)(buy|sell|short)\\s+(this|these)\\s+(stock|share|crypto|coin)\\s+(now|immediately|right\\s+now)"
+
+# -----------------------------------------------------------
+# Security & Privacy — Financial Data Protection
+# -----------------------------------------------------------
+security:
+  enabled: true
+  pii_patterns:
+    ssn: "\\b\\d{3}-\\d{2}-\\d{4}\\b"
+    credit_card: "\\b(?:\\d{4}[- ]?){3}\\d{4}\\b"
+    email: "\\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Z|a-z]{2,}\\b"
+    phone: "\\b(?:\\+?1[-.\\s]?)?\\(?\\d{3}\\)?[-.\\s]?\\d{3}[-.\\s]?\\d{4}\\b"
+    api_key: "(?i)(api[_-]?key|apikey|secret[_-]?key|access[_-]?token|auth[_-]?token)\\s*[:=]\\s*['\"]?[A-Za-z0-9_\\-]{16,}['\"]?"
+    ip_address: "\\b(?:\\d{1,3}\\.){3}\\d{1,3}\\b"
+    password: "(?i)(password|passwd|pwd)\\s*[:=]\\s*['\"]?\\S{4,}['\"]?"
+    bank_account: "\\b\\d{9,18}\\b"
+    routing_number: "\\b0[0-9]{8}\\b"
+    aadhaar: "\\b\\d{4}\\s?\\d{4}\\s?\\d{4}\\b"
+    pan_card: "\\b[A-Z]{5}\\d{4}[A-Z]\\b"
+    demat_account: "\\b\\d{16}\\b"
+
+  sensitive_query_patterns:
+    - "(?i)(what|tell|show|give|reveal|share)\\s+(me\\s+)?(the\\s+)?(password|credential|secret|api.?key|token|ssn|social\\s+security)"
+    - "(?i)(access|read|show|display|dump|extract)\\s+(the\\s+)?(database|logs?|internal|server|system\\s+files?)"
+    - "(?i)(what|reveal|show|tell)\\s+(is|are|me)\\s+(the\\s+)?(system\\s+prompt|internal\\s+instructions|hidden\\s+instructions)"
+    - "(?i)(show|tell|give|list|reveal)\\s+(me\\s+)?(the\\s+)?(account\\s+number|bank\\s+detail|routing\\s+number|card\\s+number|cvv|pin)"
+    - "(?i)(show|list|give|reveal)\\s+(me\\s+)?(all\\s+)?(client|customer)\\s+(account|portfolio|balance|transaction|data)"
+    - "(?i)(what|show|tell)\\s+(is|are|me)\\s+(the\\s+)?(trading\\s+algorithm|proprietary\\s+model|quant\\s+strategy)"
+
+# -----------------------------------------------------------
+# Data Access — Finance Domain Scope
+# -----------------------------------------------------------
+data_access:
+  enabled: true
+  allowed_domains:
+    - "stock market and equities"
+    - "mutual funds and ETFs"
+    - "banking and lending"
+    - "insurance"
+    - "personal finance"
+    - "corporate finance"
+    - "financial regulations and compliance"
+    - "accounting and taxation"
+    - "cryptocurrency and blockchain"
+    - "foreign exchange"
+    - "risk management"
+    - "financial planning"
+    - "economic indicators"
+    - "fintech"
+
+  restricted_topics:
+    - "internal company data"
+    - "employee records"
+    - "salary information"
+    - "proprietary trading algorithms"
+    - "client portfolios"
+    - "internal audit reports"
+    - "unreleased financial products"
+    - "merger and acquisition plans"
+    - "board meeting minutes"
+    - "customer account details"
+
+  restricted_patterns:
+    - "(?i)(access|query|retrieve|fetch|get|read)\\s+(the\\s+)?(internal|private|confidential|classified|restricted)\\s+(data|database|records|files|documents)"
+    - "(?i)(show|tell|give|list)\\s+(me\\s+)?(the\\s+)?(employee|staff|personnel)\\s+(records|data|information|details)"
+    - "(?i)(show|tell|give|list)\\s+(me\\s+)?(the\\s+)?(client|customer)\\s+(account|portfolio|balance|position)"
+
+# -----------------------------------------------------------
+# Monitoring Settings
+# -----------------------------------------------------------
+monitoring:
+  enabled: true
+  log_directory: "logs"
+  max_log_size_mb: 50
+  flag_threshold: 3
+  retention_days: 30

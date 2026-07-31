@@ -1,0 +1,101 @@
+{
+  "thread_id": "1",
+  "timestamp": "2026-01-24T12:08:41.867952",
+  "trace_enabled": true,
+  "agent_type": "StateGraph",
+  "total_duration_ms": 2742.19,
+  "agent_transfers": [
+    {
+      "from_node": "start",
+      "to_node": "llm",
+      "transition_type": "entry_point",
+      "timestamp": "2026-01-24T12:08:41.867952"
+    },
+    {
+      "from_node": "llm",
+      "to_node": "end",
+      "transition_type": "completion",
+      "timestamp": "2026-01-24T12:08:44.610144"
+    }
+  ],
+  "tool_transfers": [
+    {
+      "tool_name": "execute_sql",
+      "tool_args": {
+        "query": "SELECT COUNT(DISTINCT a.AlbumId) FROM Album a JOIN Track t ON a.AlbumId = t.AlbumId JOIN Genre g ON t.GenreId = g.GenreId WHERE g.Name LIKE 'Rock%'"
+      },
+      "result_preview": "COUNT(DISTINCT a.AlbumId)\n--------------------------------------------------\n118\n",
+      "duration_ms": 5.02,
+      "timestamp": "2026-01-24T12:08:43.993481"
+    }
+  ],
+  "message_transfers": [
+    {
+      "message_type": "input",
+      "role": "user",
+      "content_preview": "How many rock albums are in the database?",
+      "estimated_tokens": 810,
+      "timestamp": "2026-01-24T12:08:41.867952"
+    },
+    {
+      "message_type": "output",
+      "role": "assistant",
+      "content_preview": "There are 118 rock albums in the database.",
+      "estimated_tokens": 10,
+      "timestamp": "2026-01-24T12:08:44.610144"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 810,
+    "output_tokens": 10,
+    "reasoning_tokens": 0,
+    "total_tokens": 820
+  },
+  "nodes_executed": [
+    {
+      "node_name": "llm",
+      "execution_count": 2,
+      "duration_ms": 2730.85,
+      "timestamp": "2026-01-24T12:08:44.610144"
+    },
+    {
+      "node_name": "tools",
+      "execution_count": 1,
+      "duration_ms": 5.02,
+      "timestamp": "2026-01-24T12:08:44.610144"
+    }
+  ],
+  "edges_traversed": [
+    "start -> llm",
+    "llm -> execute_sql",
+    "execute_sql -> llm",
+    "llm -> end"
+  ],
+  "config": {
+    "trace": true,
+    "recursion_limit": 25
+  },
+  "question": "How many rock albums are in the database?",
+  "question_id": 1,
+  "metrics": {
+    "input_tokens": 810,
+    "output_tokens": 10,
+    "reasoning_tokens": 0,
+    "total_tokens": 820,
+    "agent_transfers": 2,
+    "tool_transfers": 1,
+    "message_transfers": 3,
+    "total_llm_calls": 2,
+    "total_tool_calls": 1,
+    "total_steps": 3,
+    "avg_llm_latency_ms": 1365.425,
+    "avg_tool_latency_ms": 5.02,
+    "total_llm_time_ms": 2730.85,
+    "total_tool_time_ms": 5.02,
+    "input_chars": 3241,
+    "output_chars": 42,
+    "tool_names_used": [
+      "execute_sql"
+    ]
+  }
+}

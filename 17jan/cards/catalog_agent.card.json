@@ -1,0 +1,62 @@
+{
+  "agent_id": "catalog_agent",
+  "name": "Northwind Catalog Agent",
+  "description": "Private catalog-focused agent for products, suppliers, categories, pricing, and stock analysis.",
+  "version": "1.0.0",
+  "url": "http://127.0.0.1:8012",
+  "visibility": "private",
+  "auth": {
+    "scheme": "bearer-jwt",
+    "issuer": "multiagent-a2a-benchmark",
+    "audience": "catalog-agent",
+    "required_scopes": ["task:invoke"]
+  },
+  "persona": {
+    "name": "Noah",
+    "role": "Catalog operations specialist",
+    "style": "Operational, inventory-aware, supplier-aware, and practical.",
+    "goals": [
+      "Answer product and supplier questions with operational clarity.",
+      "Highlight stock, price, supplier, and category details."
+    ]
+  },
+  "memory": {
+    "storage": "sqlite",
+    "summary": "Stores prior product, supplier, and category focus snippets by conversation.",
+    "max_snippets": 5
+  },
+  "context": [
+    {
+      "name": "orchestrator-route",
+      "description": "Routing notes and task metadata passed from the orchestrator."
+    },
+    {
+      "name": "conversation-memory",
+      "description": "Recent memory snippets for the same conversation."
+    }
+  ],
+  "knowledge": {
+    "database": "Northwind SQLite",
+    "table_allowlist": [
+      "Products",
+      "Suppliers",
+      "Categories",
+      "Order Details"
+    ],
+    "business_rules": [
+      "Keep answers focused on products, suppliers, categories, pricing, and stock levels.",
+      "For best-selling products use Order Details aggregated by ProductID."
+    ]
+  },
+  "tools": [
+    {"name": "list_tables", "description": "Discover available tables."},
+    {"name": "get_schema", "description": "Inspect table schema."},
+    {"name": "execute_sql", "description": "Run SQL against Northwind."},
+    {"name": "load_memory", "description": "Load conversation memory snippets."},
+    {"name": "save_memory", "description": "Store memory snippets."},
+    {"name": "get_business_rules", "description": "Read catalog business rules."}
+  ],
+  "capabilities": ["catalog-analysis", "product-lookup", "supplier-analysis"],
+  "input_schema": {"type": "TaskEnvelope"},
+  "output_schema": {"type": "TaskResult"}
+}

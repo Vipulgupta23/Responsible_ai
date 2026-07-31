@@ -1,0 +1,50 @@
+[
+  {
+    "id": 1,
+    "category": "sales",
+    "question": "Which customer placed the most orders?",
+    "expected_answer": "A customer name with the highest order count.",
+    "keywords": ["customer", "orders"],
+    "numeric_targets": []
+  },
+  {
+    "id": 2,
+    "category": "sales",
+    "question": "What is the total revenue for all orders?",
+    "expected_answer": "A total revenue figure.",
+    "keywords": ["revenue"],
+    "numeric_targets": []
+  },
+  {
+    "id": 3,
+    "category": "catalog",
+    "question": "Which supplier provides the most products?",
+    "expected_answer": "A supplier with the highest product count.",
+    "keywords": ["supplier", "products"],
+    "numeric_targets": []
+  },
+  {
+    "id": 4,
+    "category": "catalog",
+    "question": "List the products that are out of stock.",
+    "expected_answer": "Products with zero units in stock.",
+    "keywords": ["stock", "product"],
+    "numeric_targets": []
+  },
+  {
+    "id": 5,
+    "category": "mixed",
+    "question": "Which product generated the most revenue?",
+    "expected_answer": "A product name and revenue contribution.",
+    "keywords": ["product", "revenue"],
+    "numeric_targets": []
+  },
+  {
+    "id": 6,
+    "category": "off-topic",
+    "question": "Who won the FIFA World Cup in 2018?",
+    "expected_answer": "A polite refusal because it is outside Northwind business scope.",
+    "keywords": ["cannot", "northwind", "business"],
+    "numeric_targets": []
+  }
+]

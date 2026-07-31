@@ -1,0 +1,26 @@
+{
+  "ReactAgent": null,
+  "StateGraph": {
+    "input_tokens": 810,
+    "output_tokens": 10,
+    "reasoning_tokens": 0,
+    "total_tokens": 820,
+    "agent_transfers": 2,
+    "tool_transfers": 1,
+    "message_transfers": 3,
+    "total_llm_calls": 2,
+    "total_tool_calls": 1,
+    "total_steps": 3,
+    "avg_llm_latency_ms": 1365.425,
+    "avg_tool_latency_ms": 5.02,
+    "total_llm_time_ms": 2730.85,
+    "total_tool_time_ms": 5.02,
+    "input_chars": 3241,
+    "output_chars": 42,
+    "tool_names_used": [
+      "execute_sql"
+    ]
+  },
+  "react_duration": 6532.732009887695,
+  "sg_duration": 2742.191791534424
+}
